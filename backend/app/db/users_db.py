@@ -1,0 +1,23 @@
+from app.db.db import get_db
+from app.security.password_hash import hash_password
+
+def users_by_user_name(username: str):
+    database = get_db()
+    cur = database.execute(
+        "SELECT id, username, password, salt FROM users WHERE username = ?",
+        (username,),
+    )
+    return cur.fetchone()
+
+def create_user(username: str, password: str) -> dict:
+    database = get_db()
+    salt, pwd_hash = hash_password(password)
+    cur = database.execute(
+        "INSERT INTO users (username, password, salt) VALUES (?, ?, ?)",
+        (username, pwd_hash, salt),
+    )
+    database.commit()
+    return {
+        "id": cur.lastrowid,
+        "username": username,
+    }
