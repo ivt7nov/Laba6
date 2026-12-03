@@ -1,4 +1,5 @@
 import type { FC } from "react";
+import Dashboard from "./components/Dashboard";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { Registration } from "./pages/Registration";
 import { Login } from "./pages/Auth";
@@ -9,6 +10,7 @@ export const App: FC = () => {
   return (
     <main>
       <Routes>
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="/registration" element={<Registration />} />
@@ -20,3 +22,4 @@ export const App: FC = () => {
 };
 
 export default App;
+
